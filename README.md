@@ -1,94 +1,61 @@
-# CodeAlpha_Stock_Portfolio_Tracker
-A beginner-friendly Stock Portfolio Tracker built using Python. It calculates individual and total stock investments using predefined stock prices and user-entered quantities. It also saves portfolio details into a text file. Developed as part of the CodeAlpha Python Internship.
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 150,
+    "MSFT": 400,
+    "AMZN": 200
+}
 
-Stock Portfolio Tracker 📈
+total_investment = 0
 
-Project Overview
+print("Welcome to Stock Portfolio Tracker")
 
-The Stock Portfolio Tracker is a beginner-friendly Python application that calculates the total investment value of stocks based on predefined stock prices and user-entered quantities.
+n = int(input("Enter number of stocks: "))
 
-This project was developed as part of the CodeAlpha Python Programming Internship.
+portfolio = []
 
-Features
+for i in range(n):
 
-- Predefined stock prices using a Python dictionary.
-- Accepts stock names from users.
-- Takes the quantity of shares as input.
-- Calculates individual stock investments.
-- Calculates the total portfolio investment.
-- Displays a portfolio summary.
-- Saves portfolio details in a text file.
+    stock_name = input("Enter stock name: ").upper()
 
-Technologies Used
+    if stock_name in stock_prices:
 
-- Python 3
-- VS Code
+        quantity = int(input("Enter quantity: "))
 
-Python Concepts Used
+        if quantity <= 0:
+            print("Enter a valid quantity!")
+            continue
 
-- Dictionaries
-- Variables and data types
-- User input and output
-- For loops
-- If-else statements
-- Basic arithmetic operations
-- File handling
+        price = stock_prices[stock_name]
 
-Sample Stock Prices
+        investment = price * quantity
 
-Stock Name| Price
-AAPL| 180
-TSLA| 250
-GOOGL| 150
-MSFT| 400
-AMZN| 200
+        total_investment += investment
 
-These are predefined sample prices, not live market prices.
+        portfolio.append(
+            (stock_name, quantity, price, investment)
+        )
 
-Sample Output
+        print("Investment:", investment)
 
-Welcome to Stock Portfolio Tracker
+    else:
+        print("Stock not found!")
 
-Enter number of stocks: 2
+print("\n----- Portfolio Summary -----")
 
-Enter stock name: AAPL
-Enter quantity: 5
-Investment: 900
+for stock in portfolio:
+    print("Stock:", stock[0])
+    print("Quantity:", stock[1])
+    print("Price:", stock[2])
+    print("Investment:", stock[3])
 
-Enter stock name: TSLA
-Enter quantity: 2
-Investment: 500
+print("\nTotal Investment:", total_investment)
 
------ Portfolio Summary -----
+with open("portfolio.txt", "w") as file:
 
-Total Investment: 1400
+    for stock in portfolio:
+        file.write(str(stock) + "\n")
 
-Portfolio saved successfully!
+    file.write("Total Investment: " + str(total_investment))
 
-How to Run the Project
-
-1. Install Python 3.
-2. Clone or download this repository.
-3. Open the project folder in VS Code.
-4. Run the following command:
-
-python stock_tracker.py
-
-Output File
-
-The program automatically creates a file named "portfolio.txt" containing the stock details and total investment.
-
-Learning Outcomes
-
-- Learned how to use dictionaries to store stock prices.
-- Practised user input and loops.
-- Understood basic investment calculations.
-- Learned how to save data using Python file handling.
-
-Internship Details
-
-Organization: CodeAlpha
-
-Domain: Python Programming
-
-Project: Stock Portfolio Tracker
+print("Portfolio saved successfully!")
